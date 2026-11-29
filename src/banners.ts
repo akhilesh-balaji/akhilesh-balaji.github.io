@@ -23,6 +23,11 @@ export const banners: Record<BannerName, BannerInfo> = {
     scale: "sm:scale-120",
     label: designLabel,
   },
+  lambda: {
+    src: "/green_lambda_banner.png",
+    scale: "sm:scale-170",
+    label: designLabel,
+  },
   escher: {
     // Cropped + resized from escher_another_world_ii_1947.jpg (banner-shaped band)
     src: "/escher_another_world_ii_1947_banner.webp",

@@ -20,7 +20,7 @@ export default function Menu({ current }: Props) {
       </a>
       <a href="/work" aria-current={here("work")}>
         <button
-          class={`btn btn-warning rounded-full ${style("work")}`}
+          class={`btn btn-success rounded-full ${style("work")}`}
           type="button"
         >
           <p class="text-sm">Work</p>
@@ -37,7 +37,7 @@ export default function Menu({ current }: Props) {
       </a>
       <a href="/art" aria-current={here("art")}>
         <button
-          class={`btn btn-success rounded-full ${style("art")}`}
+          class={`btn btn-warning rounded-full ${style("art")}`}
           type="button"
         >
           <p class="text-sm">Music</p>
