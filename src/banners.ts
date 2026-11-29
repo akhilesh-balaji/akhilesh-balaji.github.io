@@ -24,7 +24,7 @@ export const banners: Record<BannerName, BannerInfo> = {
     label: designLabel,
   },
   lambda: {
-    src: "/green_lambda_banner.png",
+    src: "/green_lambda_banner.webp",
     scale: "sm:scale-170",
     label: designLabel,
   },
