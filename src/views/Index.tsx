@@ -39,7 +39,7 @@ export default function Home() {
             interests, but they seem, from the little I have learnt, seem to
             lie in quantum computation (error correction and fault tolerance) ∪
             cryptography ∪ automata ∪ logic.<br />
-            Additionally, I am a <i>karnāṭik</i>{" "} vocalist who has been
+            Additionally, I am a <i>karṇāṭik</i>{" "} vocalist who has been
             learning, practicing, and listening to to the art form for over a
             decade.
             {/* The quest for */}
@@ -72,35 +72,35 @@ export default function Home() {
               start: "Nov 2026",
               end: "",
               details:
-                `<p>I gave a talk on <i>karnāṭik rāga</i> organization systems as data structures for the <code>[CS-2212]</code> Data Structures and Algorithms course.</p>`,
+                `<p class="text-lg">I gave a talk on <i>karṇāṭik rāga</i> organization systems as data structures for the <code>[CS-2212]</code> Data Structures and Algorithms course.</p>`,
             },
             {
               institution: "",
               start: "Jun 2026",
               end: "",
               details:
-                `<p>I attended the <a href="https://fm-update.github.io/" class="link">Formal Methods Update Meeting</a>.</p>`,
+                `<p class="text-lg">I attended the <a href="https://fm-update.github.io/" class="link">Formal Methods Update Meeting</a>.</p>`,
             },
             {
               institution: "",
               start: "Jun 2026",
               end: "",
               details:
-                `<p>I attended the <a href="https://isla26.vercel.app/" class="link">Indian School of Logic and its Applications</a>.</p>`,
+                `<p class="text-lg">I attended the <a href="https://isla26.vercel.app/" class="link">Indian School of Logic and its Applications</a>.</p>`,
             },
             {
               institution: "",
               start: "May 2026",
               end: "",
               details:
-                `<p>My formalization of the Myhill-Nerode theorem has been <a href="https://github.com/leanprover/cslib/pull/491" class="link">merged into CSLib</a>.</p>`,
+                `<p class="text-lg">My formalization of the Myhill-Nerode theorem has been <a href="https://github.com/leanprover/cslib/pull/491" class="link">merged into CSLib</a>.</p>`,
             },
             {
               institution: "",
               start: "May 2026",
               end: "",
               details:
-                `<p>My work on pollen classification as part of The Microscope Project has been has been accepted for presentation at the <a href="https://www.inquaindia2027.in/" class="link">XXII INQUA Congress 2027</a>.</p>`,
+                `<p class="text-lg">My work on pollen classification as part of The Microscope Project has been accepted for presentation at the <a href="https://www.inquaindia2027.in/" class="link">XXII INQUA Congress 2027</a>.</p>`,
             },
           ]}
         />
@@ -182,7 +182,7 @@ export default function Home() {
         {/*   /> */}
         {/* </div> */}
         {/**/}
-        <Skills />
+        {/* <Skills />*/}
         {/**/}
         {/* <div id="projects" class={"scroll-m-20"}> */}
         {/*   <ItemCard */}

@@ -14,7 +14,7 @@ export default function Work() {
             start: "May 2026",
             end: "Present",
             details:
-              "Under Prof. T.V.H. Prathamesh and Prof. Aalok Thakkar. Working on formalizing undecidability proofs in Lean 4 as part of an e ort to create a diagonalization/undecidability library for Lean, and implementing tactics to traverse the reduction graph formed by the theorems formalized. <a href='https://diagonalean.vercel.app/' class=link>Project website link</a>.",
+              "Under Prof. T.V.H. Prathamesh and Prof. Aalok Thakkar. Formalizing undecidability proofs in Lean 4 as part of an effort to create a diagonalization/undecidability library for Lean, and implementing tactics to traverse the reduction graph formed by the theorems formalized. <a href='https://diagonalean.vercel.app/' class=link>Project website link</a>.",
           },
           {
             institution: "The Microscope Project",
@@ -23,7 +23,7 @@ export default function Work() {
             start: "Jan 2026",
             end: "Present",
             details:
-              "Under Prof. Meghana Agarwala. Working on processing and analysis of microscope images of fossilized pollen for classification. Full details cannot be released in public domain yet. The work is supported by Schmidt Sciences at Oxford University.",
+              "Under Prof. Meghna Agarwala. Working on processing and analysis of microscope images of fossilized pollen for classification. The work is supported by Schmidt Sciences at Oxford University.",
           },
           // {
           //   institution: "Ashoka University Mathematics Society",

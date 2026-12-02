@@ -55,7 +55,7 @@ export default function ItemCard({ items, title, description }: Props) {
 
                 {item.details && (
                   <p
-                    class="text-sm opacity-70 mt-1"
+                    class="text-md opacity-80 mt-1"
                     dangerouslySetInnerHTML={{ __html: item.details }}
                   >
                     {/* {item.details} */}

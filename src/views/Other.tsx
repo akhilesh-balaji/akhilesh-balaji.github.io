@@ -54,21 +54,21 @@ export default function Other() {
             details:
               "Not yet authorized to release the paper in the public domain. My IB EE in math was on using analytical mechanics to model dynamical billiards. I acquired a background in non-smooth dynamics, multivariable calculus, partial differential equations, and some measure theory.",
           },
-          {
-            institution: "The Geekly",
-            sideInfo: "President, Editor, Founder",
-            start: "Jan 2018",
-            end: "Mar 2025",
-            details:
-              "Founded and lead a science magazine focused on rigorous yet intuitive science communication. Published in collaboration with a peer. <a href='https://sites.google.com/view/thegeekly/home' class=link>Link</a>.",
-          },
-          {
-            institution: "Textylic",
-            start: "Jul 2020",
-            end: "Jun 2024",
-            details:
-              "<a class='link' href='https://github.com/akhilesh-balaji/Textylic'>GitHub Link</a>. An open source sticky notes application I created as one of my first projects, that I continued to maintain for four years.",
-          },
+          // {
+          //   institution: "The Geekly",
+          //   sideInfo: "President, Editor, Founder",
+          //   start: "Jan 2018",
+          //   end: "Mar 2025",
+          //   details:
+          //     "Founded and lead a science magazine focused on rigorous yet intuitive science communication. Published in collaboration with a peer. <a href='https://sites.google.com/view/thegeekly/home' class=link>Link</a>.",
+          // },
+          // {
+          //   institution: "Textylic",
+          //   start: "Jul 2020",
+          //   end: "Jun 2024",
+          //   details:
+          //     "<a class='link' href='https://github.com/akhilesh-balaji/Textylic'>GitHub Link</a>. An open source sticky notes application I created as one of my first projects, that I continued to maintain for four years.",
+          // },
         ]}
       />
 
