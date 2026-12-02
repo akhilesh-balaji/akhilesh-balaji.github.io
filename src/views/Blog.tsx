@@ -4,7 +4,7 @@ import { posts } from "../data/blog.ts";
 
 export default function Blog() {
   return (
-    <Page banner="math" heading="Blog" current="blog">
+    <Page banner="none" heading="Blog" current="blog">
       <LinkCard
         title="blog"
         items={posts}

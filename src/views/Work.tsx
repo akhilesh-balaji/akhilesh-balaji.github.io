@@ -3,7 +3,7 @@ import Page from "../components/Page.tsx";
 
 export default function Work() {
   return (
-    <Page banner="lambda" heading="Work" current="work">
+    <Page banner="none" heading="Work" current="work">
       <ItemCard
         title="experience"
         items={[

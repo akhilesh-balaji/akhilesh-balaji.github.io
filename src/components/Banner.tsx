@@ -11,6 +11,7 @@ export default function Banner(props: BannerProps) {
   const banner = banners[props.name ?? (props.art ? "art" : "math")];
   const src = () => banner.src;
 
+  if (src() == "") {return (<div class="w-full pt-15"></div>);} else {
   return (
     <div class="w-full pt-15">
       <div class="relative h-32 sm:h-64 w-full overflow-hidden rounded-2xl select-none">
@@ -36,5 +37,5 @@ export default function Banner(props: BannerProps) {
         />
       </div>
     </div>
-  );
+  );}
 }

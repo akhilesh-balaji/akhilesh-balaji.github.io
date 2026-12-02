@@ -145,7 +145,7 @@ export default function Home() {
           </p>
         </div>
 
-        <Social layout="flex" />
+        {/*<Social layout="flex" />*/}
 
         {/* <ItemCard */}
         {/*   title="As a Listener of Music" */}

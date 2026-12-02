@@ -25,7 +25,7 @@ export const banners: Record<BannerName, BannerInfo> = {
   },
   lambda: {
     src: "/green_lambda_banner.webp",
-    scale: "sm:scale-170",
+    scale: "sm:scale-220",
     label: designLabel,
   },
   escher: {
@@ -34,4 +34,9 @@ export const banners: Record<BannerName, BannerInfo> = {
     scale: "sm:scale-120",
     label: "Another World II (1947), a woodcut by M. C. Escher.",
   },
+  none: {
+    src: "",
+    scale: "",
+    label: ""
+  }
 };

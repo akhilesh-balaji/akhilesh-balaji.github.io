@@ -5,7 +5,7 @@ import { notes } from "../data/notes.ts";
 
 export default function Other() {
   return (
-    <Page banner="escher" heading="Other" current="other">
+    <Page banner="none" heading="Other" current="other">
     {/* <ItemCard
         title="Research and Academic Projects"
         items={[
@@ -191,7 +191,17 @@ export default function Other() {
 
         <div class="max-w rounded-3xl border-2 items-center justify-center flex flex-col mx-auto px-6 py-4 my-3 border-neutral">
           <div class="max-w items-center justify-center flex flex-col mx-auto my-0">
-          <p>The typefaces used on this website are Computer Modern Serif, Computer Modern Concrete, and Iosevka. The banner images except the one on this page are created and invisibly watermarked by me. The banner on this page is cropped from a lithograph by M.C. Escher, called <span class='italic'>Other World II</span>.</p>
+          {/*<p class="inline-block -skew-x-2"> The typefaces used on this website are Computer Modern Serif, Computer Modern Concrete, Noto Serif, and Iosevka. The banner image used on some pages was created and invisibly watermarked by me. If you use it elsewhere, please credit me. -- The banner images except the one on this page were created and invisibly watermarked by me. The banner on this page is cropped from a lithograph by M.C. Escher, called <span class='italic'>Other World II</span>.*/ }
+          <p>
+            {"The typefaces used on this website are Computer Modern Serif, Computer Modern Concrete, Noto Serif, and Iosevka. The banner image used on some pages was created and invisibly watermarked by me. If you use it elsewhere, please credit me."
+              .split(" ")
+              .map((word, index) => (
+                <span key={index} className="inline-block -skew-x-8 mr-1">
+                  {word}
+                </span>
+              ))}
+            {/*The banner images except the one on this page were created and invisibly watermarked by me. The banner on this page is cropped from a lithograph by M.C. Escher, called <span className='italic'>Other World II</span>.*/}
+          </p>
           </div></div>
 
     </Page>
