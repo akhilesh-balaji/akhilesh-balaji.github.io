@@ -8,49 +8,126 @@ export default function Menu({ current }: Props) {
   const style = (page: string) => (current === page ? "" : "btn-outline");
   const here = (page: string) => (current === page ? "page" : undefined);
 
+  // shared by the hamburger and close buttons so they sit in the exact same spot
+  const toggleBase =
+    "btn btn-circle btn-ghost cursor-pointer peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 sm:hidden";
+
   return (
-    <div class="flex items-center gap-1 sm:gap-2 py-4 content-center backdrop-blur-lg bg-accent-content/60 px-4 rounded-2xl sm:rounded-3xl fixed top-2 border-2 border-neutral/50 z-50 font-serif">
-      <a href="/">
+    <nav
+      aria-label="Main"
+      class="flex flex-wrap items-center justify-center sm:flex-nowrap sm:justify-start gap-x-2 gap-y-0 sm:gap-2 py-4 w-44 sm:w-auto backdrop-blur-lg bg-accent-content/60 px-4 rounded-2xl sm:rounded-3xl fixed top-2 border-2 border-neutral/50 z-50 font-serif"
+    >
+      {/* Hidden checkbox drives the open/closed state with no JS needed.
+          Everything that reacts to it must come AFTER it as a sibling (Tailwind `peer`). */}
+      <input
+        id="menu-toggle"
+        type="checkbox"
+        class="peer sr-only"
+        aria-label="Toggle navigation menu"
+      />
+
+      {/* Mobile logo: sits to the left of the hamburger / close button */}
+      <a href="/" class="flex sm:hidden">
         <img
-          class="h-7 sm:h-10 hidden sm:block"
-          // src="/path119_full.png"
+          class="h-8"
           src="/logo.png"
           alt="the logo of Akhilesh Balaji: a right triangle adjacent to the letter B"
         />
       </a>
-      <a href="/work" aria-current={here("work")}>
-        <button
-          class={`btn btn-success rounded-full ${style("work")}`}
-          type="button"
-        >
-          <p class="text-sm">Work</p>
-        </button>
-      </a>
 
-      <a href="/blog" aria-current={here("blog")}>
-        <button
-          class={`btn btn-secondary rounded-full ${style("blog")}`}
-          type="button"
+      {/* Hamburger: visible when closed, small screens only */}
+      <label
+        for="menu-toggle"
+        class={`${toggleBase} flex peer-checked:hidden`}
+        aria-hidden="true"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
         >
-          <p class="text-sm">Blog</p>
-        </button>
-      </a>
-      <a href="/art" aria-current={here("art")}>
-        <button
-          class={`btn btn-warning rounded-full ${style("art")}`}
-          type="button"
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </label>
+
+      {/* Close: same size and same spot as the hamburger, visible when open */}
+      <label
+        for="menu-toggle"
+        class={`${toggleBase} hidden peer-checked:flex`}
+        aria-hidden="true"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
         >
-          <p class="text-sm">Music</p>
-        </button>
-      </a>
-      <a href="/other" aria-current={here("other")}>
-        <button
-          class={`btn btn-primary rounded-full ${style("other")}`}
-          type="button"
-        >
-          <p class="text-sm">Other</p>
-        </button>
-      </a>
-    </div>
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </label>
+
+      {/* Slide-down panel.
+          Mobile: a grid whose row animates 0fr -> 1fr (smooth height, no fixed px needed).
+          sm+: plain horizontal flex row, exactly like before. */}
+      <div
+        class="grid grid-rows-[0fr] peer-checked:grid-rows-[1fr] invisible peer-checked:visible sm:visible w-full transition-[grid-template-rows,visibility] duration-300 ease-out motion-reduce:transition-none sm:flex sm:items-center sm:gap-2 sm:w-auto"
+      >
+        <div class="min-h-0 overflow-hidden sm:overflow-visible">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 pt-3 sm:pt-0">
+            <a href="/" class="hidden sm:block">
+              <img
+                class="h-10"
+                // src="/path119_full.png"
+                src="/logo.png"
+                alt="the logo of Akhilesh Balaji: a right triangle adjacent to the letter B"
+              />
+            </a>
+
+            <a href="/work" aria-current={here("work")} class="block">
+              <button
+                class={`btn btn-success rounded-full w-full sm:w-auto ${style("work")}`}
+                type="button"
+              >
+                <p class="text-sm">Work</p>
+              </button>
+            </a>
+
+            <a href="/blog" aria-current={here("blog")} class="block">
+              <button
+                class={`btn btn-secondary rounded-full w-full sm:w-auto ${style("blog")}`}
+                type="button"
+              >
+                <p class="text-sm">Blog</p>
+              </button>
+            </a>
+
+            <a href="/art" aria-current={here("art")} class="block">
+              <button
+                class={`btn btn-warning rounded-full w-full sm:w-auto ${style("art")}`}
+                type="button"
+              >
+                <p class="text-sm">Music</p>
+              </button>
+            </a>
+
+            <a href="/other" aria-current={here("other")} class="block">
+              <button
+                class={`btn btn-primary rounded-full w-full sm:w-auto ${style("other")}`}
+                type="button"
+              >
+                <p class="text-sm">Other</p>
+              </button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
   );
 }
