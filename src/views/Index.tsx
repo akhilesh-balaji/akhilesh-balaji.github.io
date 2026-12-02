@@ -69,14 +69,21 @@ export default function Home() {
           items={[
             {
               institution: "",
-              start: "June 2026",
+              start: "Nov 2026",
+              end: "",
+              details:
+                `<p>I gave a talk on <i>karnāṭik rāga</i> organization systems as data structures for the <code>[CS-2212]</code> Data Structures and Algorithms course.</p>`,
+            },
+            {
+              institution: "",
+              start: "Jun 2026",
               end: "",
               details:
                 `<p>I attended the <a href="https://fm-update.github.io/" class="link">Formal Methods Update Meeting</a>.</p>`,
             },
             {
               institution: "",
-              start: "June 2026",
+              start: "Jun 2026",
               end: "",
               details:
                 `<p>I attended the <a href="https://isla26.vercel.app/" class="link">Indian School of Logic and its Applications</a>.</p>`,
