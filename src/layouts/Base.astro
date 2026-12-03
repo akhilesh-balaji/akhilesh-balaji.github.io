@@ -2,6 +2,8 @@
 import '../styles/styles.css';
 import { banners, type BannerName } from '../banners.ts';
 
+const isHome = Astro.url.pathname === "/";
+
 interface Props {
   banner: BannerName;
   title?: string;
@@ -36,12 +38,46 @@ const googleFonts =
     <link rel="preload" href="/fonts/IosevkaAile/WOFF2/IosevkaAile-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="preload" href="/fonts/IosevkaAile/WOFF2/IosevkaAile-Italic.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="preload" href="/fonts/IosevkaAile/WOFF2/IosevkaAile-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+
+    <script is:inline>
+      (function () {
+        var DARK = "catppuccin-macchiato";
+        function apply() {
+          var t = DARK;
+          try {
+            t = localStorage.getItem("theme") || DARK;
+          } catch (e) {}
+          document.documentElement.setAttribute("data-theme", t);
+        }
+        apply();
+        // re-apply after Astro view-transition swaps (harmless if you don't use them)
+        document.addEventListener("astro:after-swap", apply);
+      })();
+    </script>
+
+    <script>
+      const DARK = "catppuccin-macchiato";
+      const LIGHT = "catppuccin-latte";
+
+      // One delegated listener on document, so it works no matter when or
+      // how the Menu component is rendered or hydrated.
+      document.addEventListener("click", (e) => {
+        const btn = (e.target as Element).closest("[data-theme-toggle]");
+        if (!btn) return;
+        const root = document.documentElement;
+        const next = root.dataset.theme === LIGHT ? DARK : LIGHT;
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem("theme", next);
+        } catch {}
+      });
+    </script>
   </head>
   <body>
-    <canvas
+    {isHome &&(<canvas
       id="bouncing-balls"
       class="hidden sm:fixed sm:inset-0 sm:z-20 sm:block pointer-events-none"
-    ></canvas>
+      ></canvas>)}
     <slot />
     <script>
       import '../scripts/vim.js';

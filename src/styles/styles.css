@@ -67,6 +67,68 @@
   --noise: 0;
 }
 
+@plugin "daisyui/theme" {
+  name: "catppuccin-latte";
+  default: false;
+  prefersdark: false;
+  color-scheme: light;
+
+  /* Base surfaces */
+  --color-base-100: #eff1f5;
+  /* base */
+  --color-base-200: #e6e9ef;
+  /* mantle */
+  --color-base-300: #dce0e8;
+  /* crust */
+  --color-base-content: #4c4f69;
+  /* text */
+
+  /* Blue accent */
+  --color-primary: #1e66f5;
+  --color-primary-content: #eff1f5;
+
+  /* Secondary (mauve) */
+  --color-secondary: #8839ef;
+  --color-secondary-content: #eff1f5;
+
+  /* Accent (teal) */
+  --color-accent: #179299;
+  --color-accent-content: #eff1f5;
+
+  /* Neutral (surface variant) */
+  --color-neutral: #ccd0da;
+  --color-neutral-content: #4c4f69;
+
+  /* Semantic colors */
+  --color-info: #1e66f5;
+  --color-info-content: #eff1f5;
+
+  --color-success: #40a02b;
+  --color-success-content: #eff1f5;
+
+  --color-warning: #df8e1d;
+  --color-warning-content: #4c4f69;
+
+  --color-error: #d20f39;
+  --color-error-content: #eff1f5;
+
+  /* Border radius */
+  --radius-selector: 1rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.75rem;
+
+  /* Base sizes */
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+
+  /* Border */
+  --border: 1px;
+
+  /* Effects */
+  --depth: 1;
+  --noise: 0;
+}
+
 @utility btn {
   @apply btn-primary;
   @apply rounded-full;
@@ -75,6 +137,7 @@
 @theme {
   --font-sans: 'Iosevka Aile Web', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'CMU Serif', 'Noto Serif', 'Noto Serif Tamil', 'Noto Serif Telugu', 'Noto Serif Grantha', ui-serif, Georgia, serif;
+  --font-mono: 'Iosevka Web', monospace;
 }
 
 @layer base {

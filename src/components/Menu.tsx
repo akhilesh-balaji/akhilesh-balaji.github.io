@@ -15,7 +15,7 @@ export default function Menu({ current }: Props) {
   return (
     <nav
       aria-label="Main"
-      class="flex flex-wrap items-center justify-center sm:flex-nowrap sm:justify-start gap-x-2 gap-y-0 sm:gap-2 py-4 w-44 sm:w-auto backdrop-blur-lg bg-accent-content/60 px-4 rounded-2xl sm:rounded-3xl fixed top-2 border-2 border-neutral/50 z-50 font-serif"
+      class="flex flex-wrap items-center justify-center sm:flex-nowrap sm:justify-start gap-x-2 gap-y-0 sm:gap-2 py-4 w-44 sm:w-auto backdrop-blur-lg bg-accent-content/60 px-4 rounded-2xl sm:rounded-3xl fixed top-2 border-2 border-neutral/50 z-50 font-serif [[data-theme=catppuccin-latte]_&]:bg-accent-content/90"
     >
       {/* Hidden checkbox drives the open/closed state with no JS needed.
           Everything that reacts to it must come AFTER it as a sibling (Tailwind `peer`). */}
@@ -125,6 +125,42 @@ export default function Menu({ current }: Props) {
                 <p class="text-sm">Other</p>
               </button>
             </a>
+            <button
+              type="button"
+              data-theme-toggle
+              aria-label="Toggle light or dark theme"
+              class="btn btn-circle btn-ghost cursor-pointer self-center sm:self-auto"
+            >
+              {/* sun: shown in dark mode */}
+              <svg
+                class="h-5 w-5 [[data-theme=catppuccin-latte]_&]:hidden"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+              </svg>
+              {/* moon: shown in light mode */}
+              <svg
+                class="hidden h-5 w-5 [[data-theme=catppuccin-latte]_&]:block"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+              </svg>
+            </button>
           </div>
         </div>
       </div>

@@ -189,6 +189,28 @@ export default function Other() {
         ]}
       />*/}
 
+      <ItemCard
+        title="older things"
+        items={[
+          {
+            institution: "The Geekly",
+            sideInfo: "President, Editor, Founder",
+            start: "Jan 2018",
+            end: "Mar 2025",
+            details:
+              "Founded and lead a science magazine focused on rigorous yet intuitive science communication. Published in collaboration with a peer. <a href='https://sites.google.com/view/thegeekly/home' class=link>Link</a>.",
+          },
+          {
+            institution: "Textylic",
+            start: "Jul 2020",
+            end: "Jun 2024",
+            details:
+              "<a class='link' href='https://github.com/akhilesh-balaji/Textylic'>GitHub Link</a>. An open source sticky notes application I created as one of my first projects, that I continued to maintain for four years.",
+          },
+        ]}
+      />
+
+
         <div class="max-w rounded-3xl border-2 items-center justify-center flex flex-col mx-auto px-6 py-4 my-3 border-neutral">
           <div class="max-w items-center justify-center flex flex-col mx-auto my-0">
           {/*<p class="inline-block -skew-x-2"> The typefaces used on this website are Computer Modern Serif, Computer Modern Concrete, Noto Serif, and Iosevka. The banner image used on some pages was created and invisibly watermarked by me. If you use it elsewhere, please credit me. -- The banner images except the one on this page were created and invisibly watermarked by me. The banner on this page is cropped from a lithograph by M.C. Escher, called <span class='italic'>Other World II</span>.*/ }
