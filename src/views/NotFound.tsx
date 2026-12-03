@@ -2,7 +2,7 @@ import Page from "../components/Page.tsx";
 
 export default function NotFound() {
   return (
-    <Page banner="math" heading="404" current="">
+    <Page banner="none" heading="404" current="">
       {/* Main 404 Card */}
       <div class="w-full rounded-3xl border-2 border-neutral px-6 py-10 my-3 flex flex-col items-center justify-center text-center">
 
