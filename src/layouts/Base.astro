@@ -74,6 +74,26 @@ const googleFonts =
     </script>
   </head>
   <body>
+
+    <script>
+      document.addEventListener("click", async (e) => {
+        const link = (e.target as Element).closest<HTMLAnchorElement>("[data-copy-heading-link]");
+        if (!link) return;
+        e.preventDefault();
+
+        const id = link.dataset.copyHeadingLink!;
+        const url = `${location.origin}${location.pathname}${location.search}#${id}`;
+
+        try {
+          await navigator.clipboard.writeText(url);
+        } catch {
+          return;
+        }
+
+        link.classList.add("!opacity-100", "text-success");
+        setTimeout(() => link.classList.remove("!opacity-100", "text-success"), 1500);
+      });
+    </script> 
     {isHome &&(<canvas
       id="bouncing-balls"
       class="hidden sm:fixed sm:inset-0 sm:z-20 sm:block pointer-events-none"

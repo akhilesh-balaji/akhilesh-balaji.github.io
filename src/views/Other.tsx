@@ -24,7 +24,7 @@ export default function Other() {
         title="other projects"
         items={[
           {
-            institution: "Skr̥ptLearn",
+            institution: "SkṛptLearn",
             sideInfo: "",
             start: "Nov 2024",
             end: "Present",
@@ -32,7 +32,7 @@ export default function Other() {
               "<a class='link' href='https://github.com/akhilesh-balaji/script-learn'>GitHub Link</a>. An application to learn new writing systems and practice them. Currently working on including voice recognition of syllables.",
           },
           {
-            institution: " ⟨Q|uant⟩",
+            institution: "<code>⟨Q|uant⟩</code>",
             // sideInfo: "Web Application",
             start: "May 2022",
             end: "Mar 2026",
