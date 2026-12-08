@@ -77,6 +77,11 @@ export default function Other() {
         empty="Notes and other material will be posted here. Please check back later."
         items={[
           {
+            title: "Slides for <code>[CS-3621]</code> semester project on lattices in cryptography",
+            href: "/notes/lattices_in_cryptography_semester_project_monsoon_2026.pdf",
+            date: "Dec 2026",
+          },
+          {
             title: "Slides for talk on <i>rāga</i>s as data structures (iteration 1)",
             href: "/notes/melakarta_as_data_structure_1_monsoon_2026_dsa.pdf",
             date: "Nov 2026",
