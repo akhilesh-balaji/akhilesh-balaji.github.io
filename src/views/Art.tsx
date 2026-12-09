@@ -88,7 +88,7 @@ export default function Home() {
                   href="https://archive.org/details/DKPDKJRTPJaganmohini"
                   class="link"
                 >
-                  Neñjē Ninai Anbē/Naina Piḷḷai (Pallavi)/Jaganmōhinī +
+                  RTP (Neñjē Ninai Anbē)/Naina Piḷḷai (Pallavi)/Jaganmōhinī +
                   Rāgamālikā/Ādi (Tiśra Naḍai, 2 kaḷai) (D.K. Pattammal + D.K.
                   Jayaraman)
                 </a>
@@ -127,6 +127,14 @@ export default function Home() {
               </li>
               <li>
                 <a
+                  href="https://www.youtube.com/watch?v=BTq3SIBP5uw"
+                  class="link"
+                >
+                RTP (Varada Veṅkaṭaśaila Vihāra)/?/Dhanyāsi + Rāgamālikā/T-Tripuṭa (M.S. Subbulakshmi)
+                </a>
+              </li>
+              <li>
+                <a
                   href="https://pastebin.com/eWz8hG1K"
                   class="link"
                 >
@@ -138,7 +146,23 @@ export default function Home() {
                   href="https://www.youtube.com/watch?v=f_zYXorgEPQ"
                   class="link"
                 >
-                Sogasu Jūḍa Taramā/Tyāgabrahmaṁ/Kannaḍa Gauḷa/C-Rūpaka (T.M. Krishna)
+                Sogasu Jūḍa Taramā/Tyāgabrahmam/Kannaḍa Gauḷa/C-Rūpaka (T.M. Krishna)
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.youtube.com/watch?v=D5mM-Kz-7XU&t=4790s"
+                  class="link"
+                >
+                RTP (Veṅkaṭaramaṇa Saṅkaṭaharaṇa)/?/Sarasāṅgī + Rāgamālikā/T-Tripuṭa (2 kaḷai) (Mani Krishnaswami)
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.youtube.com/watch?v=dqiscV6drCI"
+                  class="link"
+                >
+                RTP (Ānandapūrṇa Bōdō'haṁ Śivō'haṁ Satatam)/?/Kīravāṇī + Rāgamālikā/M-Tripuṭa (2 kaḷai) (Semmangudi Srinivasa Iyer)
                 </a>
               </li>
             </ul>
