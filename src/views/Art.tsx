@@ -70,7 +70,7 @@ export default function Home() {
                   href="https://www.youtube.com/watch?v=nRhk81mKvjY"
                   class="link"
                 >
-                  Divākara Tanujaṁ/Dīkṣitar/Yadukula Kāmbōjī/C-Ēka (Semmangudi
+                  Divākara Tanujaṁ/Dīkṣitar/Erukaḷa Kāmbhōjī/C-Ēka (Semmangudi
                   Srinivasa Iyer)
                 </a>
               </li>
