@@ -69,6 +69,25 @@ export default function Social(props: SocialProps) {
         </button>
       </a>
       {/* <a href="mailto:akhilesh.balaji.bangalore[at]gmail.com?subject=Request for CV"> */}
+      <a
+        href="https://keys.openpgp.org/search?q=EF8CF9D229A0CD4504C8090010958E2D56BD0DA4"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <button
+          class="btn btn-soft btn-circle p-2"
+          type="button"
+          aria-label="PGP key"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
+            <path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" />
+          </svg>
+        </button>
+      </a>
       <a href="/resume_akhilesh_balaji_jul_6_2026.pdf" target="_blank">
         <button
           class="btn btn-soft btn-circle p-2"

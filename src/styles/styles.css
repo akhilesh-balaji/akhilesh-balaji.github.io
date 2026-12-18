@@ -137,7 +137,7 @@
 @theme {
   --font-sans: 'Iosevka Aile Web', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'CMU Serif', 'Noto Serif', 'Noto Serif Tamil', 'Noto Serif Telugu', 'Noto Serif Grantha', ui-serif, Georgia, serif;
-  --font-mono: 'Iosevka Web', monospace;
+  --font-mono: 'Iosevka Web', monospace !important;
 }
 
 @layer base {
