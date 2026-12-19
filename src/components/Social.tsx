@@ -70,7 +70,7 @@ export default function Social(props: SocialProps) {
       </a>
       {/* <a href="mailto:akhilesh.balaji.bangalore[at]gmail.com?subject=Request for CV"> */}
       <a
-        href="https://keys.openpgp.org/search?q=EF8CF9D229A0CD4504C8090010958E2D56BD0DA4"
+        href="https://keys.openpgp.org/vks/v1/by-fingerprint/EF8CF9D229A0CD4504C8090010958E2D56BD0DA4"
         target="_blank"
         rel="noopener noreferrer"
       >
