@@ -70,7 +70,7 @@ export default function Home() {
                   href="https://www.youtube.com/watch?v=nRhk81mKvjY"
                   class="link"
                 >
-                  Divākara Tanujaṁ/Dīkṣitar/Erukaḷa Kāmbhōjī/C-Ēka (Semmangudi
+                  Divākara Tanujaṁ/Dīkṣitar/Erukaḷa Kāmbhōji/C-Ēka (Semmangudi
                   Srinivasa Iyer)
                 </a>
               </li>
@@ -135,7 +135,7 @@ export default function Home() {
               </li>
               <li>
                 <a
-                  href="https://pastebin.com/eWz8hG1K"
+                  href="https://www.youtube.com/watch?v=544rFMCVwPI"
                   class="link"
                 >
                   Vaṇḍinam Muralum Cōlai/Toṇḍaraḍippoḍi Āḷvār + ?/Tōḍi/Ādi (M.S. Subbulakshmi)
