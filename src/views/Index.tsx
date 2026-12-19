@@ -69,6 +69,20 @@ export default function Home() {
           items={[
             {
               institution: "",
+              start: "Dec 2026",
+              end: "",
+              details:
+                `<p class="text-lg">I presented a <a class=link href="/notes/diagonalean_matmort_poster_third_place_rhpl_dec_2026.pdf">poster</a> at RHPL 2026, <i>DiagonaLean: Formalising Undecidability in Lean 4</i> with a focus on our formalization of the matrix mortality problem. The poster won third place at the student poster competition.</p>`,
+            },
+            {
+              institution: "",
+              start: "Dec 2026",
+              end: "",
+              details:
+                `<p class="text-lg">I attended FSTTCS/RHPL 2026 which were co-located, where Prof. T.V.H. Prathamesh presented our work on DiagonaLean.</p>`,
+            },
+            {
+              institution: "",
               start: "Nov 2026",
               end: "",
               details:

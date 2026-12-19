@@ -7,4 +7,5 @@ import type { LinkCardItem } from "../components/LinkCard.tsx";
  */
 export const posts: LinkCardItem[] = [
   // { title: "Title of the post", href: "/blog/title-of-the-post.pdf", date: "Mar 2026" },
+  { title: "Formalizing The Myhill-Nerode Theorem in Lean 4", href: "/blog/myhill_nerode_dec_2026.pdf", date: "Dec 2026" },
 ];
