@@ -3,4 +3,9 @@ import Base from '../layouts/Base.astro';
 import Art from '../views/Art.tsx';
 ---
 
-<Base banner="art"><Art /></Base>
+<Base banner="art">
+  <Art />
+  <script>
+    import '../scripts/kstat.ts';
+  </script>
+</Base>

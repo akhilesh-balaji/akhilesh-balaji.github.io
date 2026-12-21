@@ -170,3 +170,325 @@
 * {
  box-shadow: none !important; 
 }
+
+/* ---------------------------------------------------------------------------
+   Dīkṣitar statistics (src/components/DikshitarStats.tsx, src/scripts/kstat.ts)
+   Every card uses the same type sizes; only the grid spans vary.
+   ------------------------------------------------------------------------- */
+/* Catppuccin accents for the charts; they follow the active theme. */
+:root,
+[data-theme="catppuccin-macchiato"] {
+  --ctp-rosewater: #f4dbd6;
+  --ctp-flamingo: #f0c6c6;
+  --ctp-pink: #f5bde6;
+  --ctp-mauve: #c6a0f6;
+  --ctp-red: #ed8796;
+  --ctp-maroon: #ee99a0;
+  --ctp-peach: #f5a97f;
+  --ctp-yellow: #eed49f;
+  --ctp-green: #a6da95;
+  --ctp-teal: #8bd5ca;
+  --ctp-sky: #91d7e3;
+  --ctp-sapphire: #7dc4e4;
+  --ctp-blue: #8aadf4;
+  --ctp-lavender: #b7bdf8;
+  --ctp-white: #cad3f5; /* text */
+  --ctp-dusky: #5b6078; /* surface2 */
+}
+[data-theme="catppuccin-latte"] {
+  --ctp-rosewater: #dc8a78;
+  --ctp-flamingo: #dd7878;
+  --ctp-pink: #ea76cb;
+  --ctp-mauve: #8839ef;
+  --ctp-red: #d20f39;
+  --ctp-maroon: #e64553;
+  --ctp-peach: #fe640b;
+  --ctp-yellow: #df8e1d;
+  --ctp-green: #40a02b;
+  --ctp-teal: #179299;
+  --ctp-sky: #04a5e5;
+  --ctp-sapphire: #209fb5;
+  --ctp-blue: #1e66f5;
+  --ctp-lavender: #7287fd;
+  --ctp-white: #ffffff;
+  --ctp-dusky: #6c6f85; /* subtext0 */
+}
+
+.kstat-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  width: 100%;
+}
+@media (min-width: 40rem) {
+  .kstat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kstat--wide {
+    grid-column: span 2;
+  }
+}
+
+.kstat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  margin: 0;
+  padding: 1rem;
+  border: 2px solid var(--color-neutral);
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.kstat h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+  font-weight: 700;
+  /* color: var(--color-warning); */
+}
+.kstat-sub {
+  margin: 0.125rem 0 0;
+  min-height: 1.125rem; /* two lines, so rings line up across a row */
+  opacity: 0.7;
+}
+.kstat-sub-wide {
+  margin: 0.125rem 0 0;
+  /* min-height: 1.125rem; /* two lines, so rings line up across a row */
+  opacity: 0.7;
+}
+.kstat-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+@media (min-width: 40rem) {
+  .kstat--wide .kstat-body {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+}
+
+/* Ring */
+.kstat-ring {
+  position: relative;
+  flex: none;
+  width: 10rem;
+  height: 10rem;
+}
+.kstat-ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.kstat-seg {
+  fill: none;
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.15s;
+}
+.kstat-band,
+.kstat-under,
+.kstat-hit {
+  fill: none;
+  stroke-linecap: butt;
+  transition: stroke-width 0.15s;
+}
+/* hairline outline round each band, so white and dark segments show on either theme */
+.kstat-under {
+  stroke: color-mix(in oklab, var(--color-base-content) 60%, transparent);
+  /* stroke-width: 11.5; */
+  stroke-width: 10;
+}
+.kstat-band {
+  stroke: var(--c);
+  stroke-width: 9;
+}
+.kstat-hit {
+  stroke: transparent;
+  stroke-width: 24;
+  pointer-events: stroke;
+}
+.kstat-rest .kstat-under {
+  stroke: color-mix(in oklab, var(--color-base-content) 20%, transparent);
+}
+.kstat-rest .kstat-band {
+  stroke: var(--color-neutral);
+}
+.kstat-seg.is-active .kstat-band {
+  stroke-width: 13;
+}
+.kstat-seg.is-active .kstat-under {
+  stroke-width: 15;
+}
+.kstat.is-active .kstat-seg:not(.is-active) {
+  opacity: 0.35;
+}
+.kstat-seg:focus-visible .kstat-under {
+  stroke: var(--color-base-content);
+}
+.kstat-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+  pointer-events: none;
+}
+.kstat-num {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 2.25rem;
+}
+.kstat-unit {
+  opacity: 0.7;
+}
+
+/* Legend (idle) and kriti list (on hover) share one fixed-height area */
+.kstat-info {
+  position: relative;
+  flex: none;
+  width: 100%;
+  min-width: 0;
+  height: 12rem;
+}
+@media (min-width: 40rem) {
+  .kstat--wide .kstat-info {
+    flex: 1 1 0;
+    width: auto;
+  }
+}
+.kstat-legend {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  transition: opacity 0.12s;
+}
+.kstat:not(.kstat--wide) .kstat-legend {
+  display: flex;
+  flex-direction: column;
+}
+.kstat-hint {
+  display: block !important;
+  margin-top: auto;
+  opacity: 0.5;
+}
+.kstat-legend--cols {
+  columns: 2;
+  column-gap: 1.25rem;
+}
+.kstat-legend li,
+.kstat-ph {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.5rem;
+  break-inside: avoid;
+}
+.kstat-lbl {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.kstat-cnt {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+.kstat-cap {
+  display: block !important;
+  margin-top: 0.25rem;
+  opacity: 0.7;
+}
+.kstat-dot {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  background: var(--c);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-base-content) 45%, transparent);
+}
+.kstat.is-active .kstat-legend {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.kstat-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-base-100);
+  border: 1px solid var(--color-neutral);
+  border-radius: 0.75rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.kstat-panel.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.kstat-ph {
+  flex: none;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--color-neutral);
+  font-weight: 600;
+}
+.kstat-list {
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 0.25rem 0.25rem 0 0;
+  list-style: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.kstat-list li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-neutral) 60%, transparent);
+}
+.kstat-list li:last-child {
+  border-bottom: 0;
+}
+@media (min-width: 40rem) {
+  /* wide cards have room for title and rāga/tāla on one line */
+  .kstat--wide .kstat-list li {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 1rem;
+  }
+  .kstat--wide .kstat-t {
+    flex: 1 1 14rem;
+  }
+}
+.kstat-t {
+  /* font-style: italic; */
+  /* font-weight: 600; */
+}
+.kstat-m {
+  opacity: 0.75;
+}
+.kstat-k {
+  font-variant-caps: small-caps;
+  opacity: 0.7;
+}
+.kstat-note {
+  margin: 1rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  opacity: 0.7;
+}

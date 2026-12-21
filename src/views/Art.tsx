@@ -4,6 +4,7 @@ import Social from "../components/Social.tsx";
 import ItemCard from "../components/ItemCard.tsx";
 import Skills from "../components/Skills.tsx";
 import Footer from "../components/Footer.tsx";
+import DikshitarStats from "../components/DikshitarStats.tsx";
 
 export default function Home() {
   return (
@@ -168,6 +169,8 @@ export default function Home() {
             </ul>
           </p>
         </div>
+
+        <DikshitarStats />
 
         {/*<Social layout="flex" />*/}
 
