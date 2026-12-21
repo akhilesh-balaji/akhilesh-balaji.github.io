@@ -20,58 +20,6 @@ export default function Other() {
           },
         ]}
       />*/}
-      <ItemCard
-        title="other projects"
-        items={[
-          {
-            institution: "SkṛptLearn",
-            sideInfo: "",
-            start: "Nov 2024",
-            end: "Present",
-            details:
-              "<a class='link' href='https://github.com/akhilesh-balaji/script-learn'>GitHub Link</a>. An application to learn new writing systems and practice them. Currently working on including voice recognition of syllables.",
-          },
-          {
-            institution: "<code>⟨Q|uant⟩</code>",
-            // sideInfo: "Web Application",
-            start: "May 2022",
-            end: "Mar 2026",
-            details:
-              "<a class='link' href='https://quant-sand.vercel.app/'>Deployment link</a>. A quantum computing game aiming to visualize the operations of quantum gates on qubit state, in light of my effort towards effective science communication. I may return to this in the future.",
-          },
-          {
-            institution: "Deconvolution-Based Sound Visualizer",
-            start: "Dec 2025",
-            // end: "Present",
-            details:
-              "A weekend experiment: a responsive sound visualizer that exploits ringing artifacts in Wiener deconvolution. <a class='link' href='https://ringing-sound-visualization.vercel.app/'>Deployment link</a>.",
-          },
-          {
-            institution: "Periodic Trajectories of Dynamical Billiards",
-            sideInfo: "IB Extended Essay",
-            start: "Jan 2024",
-            end: "Dec 2024",
-            details:
-              "Not yet authorized to release the paper in the public domain. My IB EE in math was on using analytical mechanics to model dynamical billiards. I acquired a background in non-smooth dynamics, multivariable calculus, partial differential equations, and some measure theory.",
-          },
-          // {
-          //   institution: "The Geekly",
-          //   sideInfo: "President, Editor, Founder",
-          //   start: "Jan 2018",
-          //   end: "Mar 2025",
-          //   details:
-          //     "Founded and lead a science magazine focused on rigorous yet intuitive science communication. Published in collaboration with a peer. <a href='https://sites.google.com/view/thegeekly/home' class=link>Link</a>.",
-          // },
-          // {
-          //   institution: "Textylic",
-          //   start: "Jul 2020",
-          //   end: "Jun 2024",
-          //   details:
-          //     "<a class='link' href='https://github.com/akhilesh-balaji/Textylic'>GitHub Link</a>. An open source sticky notes application I created as one of my first projects, that I continued to maintain for four years.",
-          // },
-        ]}
-      />
-
       <LinkCard
         title="expository notes and miscellaneous material"
         empty="Notes and other material will be posted here. Please check back later."
@@ -157,6 +105,59 @@ export default function Other() {
           },
         ]}
       />*/}
+
+      <ItemCard
+        title="other projects"
+        items={[
+          {
+            institution: "SkṛptLearn",
+            sideInfo: "",
+            start: "Nov 2024",
+            end: "Present",
+            details:
+              "<a class='link' href='https://github.com/akhilesh-balaji/script-learn'>GitHub Link</a>. An application to learn new writing systems and practice them. Currently working on including voice recognition of syllables.",
+          },
+          {
+            institution: "<code>⟨Q|uant⟩</code>",
+            // sideInfo: "Web Application",
+            start: "May 2022",
+            end: "Mar 2026",
+            details:
+              "<a class='link' href='https://quant-sand.vercel.app/'>Deployment link</a>. A quantum computing game aiming to visualize the operations of quantum gates on qubit state, in light of my effort towards effective science communication. I may return to this in the future.",
+          },
+          {
+            institution: "Deconvolution-Based Sound Visualizer",
+            start: "Dec 2025",
+            // end: "Present",
+            details:
+              "A weekend experiment: a responsive sound visualizer that exploits ringing artifacts in Wiener deconvolution. <a class='link' href='https://ringing-sound-visualization.vercel.app/'>Deployment link</a>.",
+          },
+          {
+            institution: "Periodic Trajectories of Dynamical Billiards",
+            sideInfo: "IB Extended Essay",
+            start: "Jan 2024",
+            end: "Dec 2024",
+            details:
+              "Not yet authorized to release the paper in the public domain. My IB EE in math was on using analytical mechanics to model dynamical billiards. I acquired a background in non-smooth dynamics, multivariable calculus, partial differential equations, and some measure theory.",
+          },
+          // {
+          //   institution: "The Geekly",
+          //   sideInfo: "President, Editor, Founder",
+          //   start: "Jan 2018",
+          //   end: "Mar 2025",
+          //   details:
+          //     "Founded and lead a science magazine focused on rigorous yet intuitive science communication. Published in collaboration with a peer. <a href='https://sites.google.com/view/thegeekly/home' class=link>Link</a>.",
+          // },
+          // {
+          //   institution: "Textylic",
+          //   start: "Jul 2020",
+          //   end: "Jun 2024",
+          //   details:
+          //     "<a class='link' href='https://github.com/akhilesh-balaji/Textylic'>GitHub Link</a>. An open source sticky notes application I created as one of my first projects, that I continued to maintain for four years.",
+          // },
+        ]}
+      />
+
 
       <ItemCard
         title="older things"

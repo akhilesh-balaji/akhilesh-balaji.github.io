@@ -9,6 +9,11 @@ import type { LinkCardItem } from "../components/LinkCard.tsx";
 export const notes: LinkCardItem[] = [
   // { title: "Title of the notes", href: "/notes/title-of-the-notes.pdf" },
   {
+    title: "The poster I presented at RHPL 2026",
+    href: "/notes/diagonalean_matmort_poster_third_place_rhpl_dec_2026.pdf",
+    date: "Dec 2026",
+  },
+  {
     title: "Slides for <code>[CS-3621]</code> semester project on lattices in cryptography",
     href: "/notes/lattices_in_cryptography_semester_project_monsoon_2026.pdf",
     date: "Dec 2026",
