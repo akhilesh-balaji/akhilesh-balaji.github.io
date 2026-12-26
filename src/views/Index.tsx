@@ -34,11 +34,12 @@ export default function Home() {
             </h1>
           </div>
           <p class="my-2 text-justify text-lg space-y-2.5">
-            <span class="md:[font-variant-caps:small-caps]">I am a second-year undergraduate student</span> reading Mathematics and Computer
+            I am a second-year undergraduate student of Mathematics and Computer
             Science at Ashoka University. I am still exploring my research
             interests, but they seem, from the little I have learnt, seem to
-            lie in quantum computation (error correction and fault tolerance) ∪
-            cryptography ∪ automata ∪ logic.<br />
+            lie in the following areas of formal methods:
+            cryptography, theory of computation, logic, and quantum computation
+            (error correction and fault tolerance). <br />
             Additionally, I am a <i>karṇāṭik</i>{" "} vocalist who has been
             learning, practicing, and listening to to the art form for over a
             decade.
@@ -46,13 +47,13 @@ export default function Home() {
             {/* knowledge will never truly be over, but as time and science */}
             {/* progress, the gap between our questions and their answers will */}
             {/* gradually close. */}
-            <br />
+            {/*<br />
             The wise words of Auvaiyār (similar sentiments have naturally been
             expressed by other philosophers) constitute my motto: “What is
             learned is but a handful of earth; what remains unknown is as vast
             as the cosmos” (<em>
               kaṟṟatu kaimaṇ aḷavu, kallātatu ulakaḷavu
-            </em>). {/*<br />
+            </em>).*/} {/*<br />
             <i>
               This site is a work in progress. Please check back later to see if
               it's complete.

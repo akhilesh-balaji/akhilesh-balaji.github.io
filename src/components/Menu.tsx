@@ -15,7 +15,7 @@ export default function Menu({ current }: Props) {
   return (
     <nav
       aria-label="Main"
-      class="flex flex-wrap items-center justify-center sm:flex-nowrap sm:justify-start gap-x-2 gap-y-0 sm:gap-2 py-4 w-44 sm:w-auto backdrop-blur-lg bg-accent-content/60 px-4 rounded-2xl sm:rounded-3xl fixed top-2 border-2 border-neutral/50 z-50 font-serif [[data-theme=catppuccin-latte]_&]:bg-accent-content/90"
+      class="flex flex-wrap items-center justify-center sm:flex-nowrap sm:justify-start gap-x-2 gap-y-0 sm:gap-2 py-4 w-44 sm:w-auto backdrop-blur-lg bg-accent-content/90 px-4 rounded-2xl sm:rounded-3xl fixed top-2 border-2 border-neutral/50 z-50 font-serif [[data-theme=catppuccin-latte]_&]:bg-accent-content/90"
     >
       {/* Hidden checkbox drives the open/closed state with no JS needed.
           Everything that reacts to it must come AFTER it as a sibling (Tailwind `peer`). */}
@@ -108,6 +108,15 @@ export default function Menu({ current }: Props) {
               </button>
             </a>
 
+            <a href="/other" aria-current={here("other")} class="block">
+              <button
+                class={`btn btn-primary rounded-full w-full sm:w-auto ${style("other")}`}
+                type="button"
+              >
+                <p class="text-sm">More</p>
+              </button>
+            </a>
+
             <a href="/art" aria-current={here("art")} class="block">
               <button
                 class={`btn btn-warning rounded-full w-full sm:w-auto ${style("art")}`}
@@ -117,14 +126,6 @@ export default function Menu({ current }: Props) {
               </button>
             </a>
 
-            <a href="/other" aria-current={here("other")} class="block">
-              <button
-                class={`btn btn-primary rounded-full w-full sm:w-auto ${style("other")}`}
-                type="button"
-              >
-                <p class="text-sm">Other</p>
-              </button>
-            </a>
             <button
               type="button"
               data-theme-toggle

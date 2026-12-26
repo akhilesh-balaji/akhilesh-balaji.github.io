@@ -185,7 +185,7 @@ export default function Other() {
           <div class="max-w items-center justify-center flex flex-col mx-auto my-0">
           {/*<p class="inline-block -skew-x-2"> The typefaces used on this website are Computer Modern Serif, Computer Modern Concrete, Noto Serif, and Iosevka. The banner image used on some pages was created and invisibly watermarked by me. If you use it elsewhere, please credit me. -- The banner images except the one on this page were created and invisibly watermarked by me. The banner on this page is cropped from a lithograph by M.C. Escher, called <span class='italic'>Other World II</span>.*/ }
           <p>
-            {"The typefaces used on this website are Computer Modern Serif, Computer Modern Concrete, Noto Serif, and Iosevka. The banner image used on some pages was created and invisibly watermarked by me. If you use it elsewhere, please credit me."
+            {"The typefaces used on this website are Computer Modern Serif, Computer Modern Concrete, Noto Serif, and Iosevka." // The banner image used on some pages was created and invisibly watermarked by me. If you use it elsewhere, please credit me."
               .split(" ")
               .map((word, index) => (
                 <span key={index} className="inline-block -skew-x-8 mr-1">
