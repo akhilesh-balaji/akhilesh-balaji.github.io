@@ -1,49 +1,69 @@
 type Props = {
-  /** Which page you are on: its button is filled instead of outlined. */
   current?: "work" | "blog" | "art" | "other";
 };
 
-export default function Menu({ current }: Props) {
-  // outlined normally, filled (no `btn-outline`) for the current page
-  const style = (page: string) => (current === page ? "" : "btn-outline");
-  const here = (page: string) => (current === page ? "page" : undefined);
+const links = [
+  { id: "work", href: "/work", label: "Work", color: "text-success" },
+  { id: "blog", href: "/blog", label: "Blog", color: "text-secondary" },
+  { id: "other", href: "/other", label: "More", color: "text-primary" },
+  { id: "art", href: "/art", label: "Music", color: "text-warning" },
+];
 
-  // shared by the hamburger and close buttons so they sit in the exact same spot
-  const toggleBase =
-    "btn btn-circle btn-ghost cursor-pointer peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 sm:hidden";
+export default function Menu({ current }: Props) {
+  const music = current === "art";
+  const text = music ? "text-warning" : "text-primary";
+  const ghost = music ? "text-warning/30" : "text-primary/30";
+  const gradient = music ? "bright-yellow-gradient" : "bright-accent-gradient";
 
   return (
     <nav
       aria-label="Main"
-      class="flex flex-wrap items-center justify-center sm:flex-nowrap sm:justify-start gap-x-2 gap-y-0 sm:gap-2 py-4 w-44 sm:w-auto backdrop-blur-lg bg-accent-content/90 px-4 rounded-2xl sm:rounded-3xl fixed top-2 border-2 border-neutral/50 z-50 font-serif [[data-theme=catppuccin-latte]_&]:bg-accent-content/90"
+      class="relative flex w-full flex-wrap items-center gap-x-2 sm:gap-x-5 px-2 pb-4"
     >
-      {/* Hidden checkbox drives the open/closed state with no JS needed.
-          Everything that reacts to it must come AFTER it as a sibling (Tailwind `peer`). */}
+      {/* Drives the mobile menu without JS. Must come before its `peer` siblings. */}
       <input
         id="menu-toggle"
         type="checkbox"
-        class="peer sr-only"
+        class="peer sr-only sm:hidden"
         aria-label="Toggle navigation menu"
       />
 
-      {/* Mobile logo: sits to the left of the hamburger / close button */}
-      <a href="/" class="flex sm:hidden">
+      {/* Logo, then name */}
+      <a href="/" class="flex items-center gap-2">
         <img
           class="h-8"
           src="/logo.png"
           alt="the logo of Akhilesh Balaji: a right triangle adjacent to the letter B"
         />
+        {/*<div class="flex flex-col items-start">*/}
+          {/*  <div class="relative isolate inline-block">*/}
+            {/*    <h1*/}
+              {/*      aria-hidden="true"*/}
+                {/*      class={`text-xl sm:text-xl font-bold my-0 absolute inset-0 ${ghost} pointer-events-none ${music ? "z-10" : "-z-10"} whitespace-nowrap [font-variant-caps:small-caps]`}*/}
+                  {/*    >*/}
+                    {/*      akhilēśh bālāji*/}
+                      {/*    </h1>*/}
+                        {/*    <h1*/}
+                          {/*      class={`text-xl sm:text-xl font-bold my-0 ${text} ${gradient} whitespace-nowrap [font-variant-caps:small-caps]`}*/}
+                            {/*    >*/}
+                              {/*      akhilesh balaji*/}
+                                {/*    </h1>*/}
+                                  {/*  </div>*/}
+                                    {/*  <h1 lang="ta" class={`text-xs sm:text-sm my-0 ${text} font-serif whitespace-nowrap`}>*/}
+                                      {/*    அகி²லேஶ் பா³லாஜீ*/}
+                                        {/*  </h1>*/}
+          {/*</div>*/}
       </a>
 
-      {/* Hamburger: visible when closed, small screens only */}
+      {/* Hamburger / close, small screens only */}
       <label
         for="menu-toggle"
-        class={`${toggleBase} flex peer-checked:hidden`}
         aria-hidden="true"
+        class="btn btn-circle btn-ghost btn-sm cursor-pointer sm:hidden peer-focus-visible:outline peer-focus-visible:outline-2 peer-checked:[&_.icon-open]:hidden peer-checked:[&_.icon-close]:block"
       >
         <svg
+          class="icon-open h-5 w-5"
           xmlns="http://www.w3.org/2000/svg"
-          class="h-6 w-6"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -52,17 +72,9 @@ export default function Menu({ current }: Props) {
         >
           <path d="M4 7h16M4 12h16M4 17h16" />
         </svg>
-      </label>
-
-      {/* Close: same size and same spot as the hamburger, visible when open */}
-      <label
-        for="menu-toggle"
-        class={`${toggleBase} hidden peer-checked:flex`}
-        aria-hidden="true"
-      >
         <svg
+          class="icon-close hidden h-5 w-5"
           xmlns="http://www.w3.org/2000/svg"
-          class="h-6 w-6"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -73,98 +85,67 @@ export default function Menu({ current }: Props) {
         </svg>
       </label>
 
-      {/* Slide-down panel.
-          Mobile: a grid whose row animates 0fr -> 1fr (smooth height, no fixed px needed).
-          sm+: plain horizontal flex row, exactly like before. */}
-      <div
-        class="grid grid-rows-[0fr] peer-checked:grid-rows-[1fr] invisible peer-checked:visible sm:visible w-full transition-[grid-template-rows,visibility] duration-300 ease-out motion-reduce:transition-none sm:flex sm:items-center sm:gap-2 sm:w-auto"
-      >
-        <div class="min-h-0 overflow-hidden sm:overflow-visible">
-          <div class="flex flex-col sm:flex-row sm:items-center gap-2 pt-3 sm:pt-0">
-            <a href="/" class="hidden sm:block">
-              <img
-                class="h-10"
-                // src="/path119_full.png"
-                src="/logo.png"
-                alt="the logo of Akhilesh Balaji: a right triangle adjacent to the letter B"
-              />
-            </a>
+      {/* Mobile: vertical list on its own row. sm+: inline. */}
+      <ul class="order-last m-0 hidden w-full list-none flex-col gap-1 p-0 pt-3 pl-2 font-serif peer-checked:flex sm:order-none sm:flex sm:w-auto sm:flex-row sm:items-center sm:gap-3 sm:p-0">
+        {links.map(({ id, href, label, color }, i) => (
+          <li class="m-0 flex flex-col items-start gap-1 p-0 sm:flex-row sm:items-center sm:gap-3">
+            {i > 0 && (
+              <span aria-hidden="true" class="hidden text-sm text-base-content/40 sm:inline">
+                ⊔
+              </span>
+            )}
 
-            <a href="/work" aria-current={here("work")} class="block">
-              <button
-                class={`btn btn-success rounded-full w-full sm:w-auto ${style("work")}`}
-                type="button"
-              >
-                <p class="text-sm">Work</p>
-              </button>
-            </a>
-
-            <a href="/blog" aria-current={here("blog")} class="block">
-              <button
-                class={`btn btn-secondary rounded-full w-full sm:w-auto ${style("blog")}`}
-                type="button"
-              >
-                <p class="text-sm">Blog</p>
-              </button>
-            </a>
-
-            <a href="/other" aria-current={here("other")} class="block">
-              <button
-                class={`btn btn-primary rounded-full w-full sm:w-auto ${style("other")}`}
-                type="button"
-              >
-                <p class="text-sm">More</p>
-              </button>
-            </a>
-
-            <a href="/art" aria-current={here("art")} class="block">
-              <button
-                class={`btn btn-warning rounded-full w-full sm:w-auto ${style("art")}`}
-                type="button"
-              >
-                <p class="text-sm">Music</p>
-              </button>
-            </a>
-
-            <button
-              type="button"
-              data-theme-toggle
-              aria-label="Toggle light or dark theme"
-              class="btn btn-circle btn-ghost cursor-pointer self-center sm:self-auto"
+            <a
+              href={href}
+              aria-current={current === id ? "page" : undefined}
+              class={`font-bold text-sm sm:text-base no-underline hover:no-underline ${
+                current === id
+                  ? color
+                  : "text-base-content/80"
+              }`}
             >
-              {/* sun: shown in dark mode */}
-              <svg
-                class="h-5 w-5 [[data-theme=catppuccin-latte]_&]:hidden"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-              </svg>
-              {/* moon: shown in light mode */}
-              <svg
-                class="hidden h-5 w-5 [[data-theme=catppuccin-latte]_&]:block"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <button
+        type="button"
+        data-theme-toggle
+        aria-label="Toggle light or dark theme"
+        class="btn btn-circle btn-ghost btn-sm ml-auto cursor-pointer"
+      >
+        {/* sun: shown in dark mode */}
+        <svg
+          class="h-5 w-5 [[data-theme=catppuccin-latte]_&]:hidden"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+        </svg>
+        {/* moon: shown in light mode */}
+        <svg
+          class="hidden h-5 w-5 [[data-theme=catppuccin-latte]_&]:block"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+        </svg>
+      </button>
     </nav>
   );
 }
