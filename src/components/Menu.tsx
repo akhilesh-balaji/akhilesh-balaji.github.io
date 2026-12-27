@@ -90,7 +90,7 @@ export default function Menu({ current }: Props) {
         {links.map(({ id, href, label, color }, i) => (
           <li class="m-0 flex flex-col items-start gap-1 p-0 sm:flex-row sm:items-center sm:gap-3">
             {i > 0 && (
-              <span aria-hidden="true" class="hidden text-sm text-base-content/40 sm:inline">
+              <span aria-hidden="true" class="hidden text-base text-base-content/40 sm:inline">
                 ⊔
               </span>
             )}
