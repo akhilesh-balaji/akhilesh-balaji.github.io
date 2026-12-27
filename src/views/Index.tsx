@@ -38,8 +38,7 @@ export default function Home() {
             Science at Ashoka University. I am still exploring my research
             interests, but they seem, from the little I have learnt, seem to
             lie in the following areas of formal methods:
-            cryptography, theory of computation, logic, and quantum computation
-            (error correction and fault tolerance). <br />
+            cryptography, theory of computation, logic, and functional programming. <br />
             Additionally, I am a <i>karṇāṭik</i>{" "} vocalist who has been
             learning, practicing, and listening to to the art form for over a
             decade.

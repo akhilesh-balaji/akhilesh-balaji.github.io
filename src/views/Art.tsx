@@ -2,6 +2,7 @@ import Banner from "../components/Banner.tsx";
 import Menu from "../components/Menu.tsx";
 import Social from "../components/Social.tsx";
 import ItemCard from "../components/ItemCard.tsx";
+import LinkCard from "../components/LinkCard.tsx";
 import Skills from "../components/Skills.tsx";
 import Footer from "../components/Footer.tsx";
 
@@ -168,6 +169,23 @@ export default function Home() {
             </ul>
           </p>
         </div>
+
+        <LinkCard
+          title="select renditions"
+          empty=""
+          items={[
+              {
+                title: "Saundararājaṁ Āśrayē/Muttusvāmi Dīkṣitar/Bṛndāvana Sāraṅga/C-Rūpaka (2 kaḷai)",
+                href: "https://www.youtube.com/watch?v=pIXe8dMxz6M",
+                date: "Aug 2026",
+              },
+              {
+                title: " Bālāmbikayā Kaṭākṣitō'haṁ/Muttusvāmi Dīkṣitar/Śrīrañjanī/Ādi",
+                href: "https://www.youtube.com/watch?v=qPCiQvrSn94",
+                date: "Aug 2026",
+              }
+          ]}
+        />
 
         {/*<Social layout="flex" />*/}
 
