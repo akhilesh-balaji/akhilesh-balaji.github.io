@@ -15,13 +15,13 @@ const designLabel =
 export const banners: Record<BannerName, BannerInfo> = {
   math: {
     // src: "/math-drawing-banner-2.webp",
-    src: "/raga-presentation-catppuccin-mocha-2.png",
+    src: "/raga-presentation-catppuccin-mocha-2.webp",
     scale: "sm:scale-120",
     label: "A picture of Akhilesh Balaji giving a talk in a classroom.",
   },
   art: {
     // src: "/classical_square.webp",
-    src: "/singing-catppuccin-mocha-2.png",
+    src: "/singing-catppuccin-mocha-2.webp",
     scale: "sm:scale-100",
     label: "A picture of Akhilesh Balaji giving a vocal performance.",
   },
