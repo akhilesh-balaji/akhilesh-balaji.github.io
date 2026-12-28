@@ -36,7 +36,7 @@ export default function Home() {
           </div>
 
           <p class="my-4 text-justify text-lg">
-            I am a <i>karṇāṭik</i> vocalist who has been studying the art form for over 14 years. I have a particular fondness for and interest in the compositions of Muttusvāmi Dīkṣitar. <br/><br/> I will try to update this page frequently with notation for some compositions, my writing on music, and occassionally a rendition by me that I am satisfied with.
+            I am a <i>karṇāṭik</i> vocalist who has been studying the art form for over 14 years. I have a particular fondness for and interest in the compositions of Muttusvāmi Dīkṣitar. This page will occasionally be updated with notation for some compositions, my writing on music, and occassionally a rendition by me that I am satisfied with.
           </p>
 
           <p class="my-0">
