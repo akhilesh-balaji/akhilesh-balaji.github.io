@@ -65,7 +65,7 @@ export default function Home() {
         <Social layout={"flex"} />
 
         <ItemCard
-          title="news/updates"
+          title="news"
           items={[
             {
               institution: "",
